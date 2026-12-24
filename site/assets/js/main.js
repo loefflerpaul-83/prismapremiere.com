@@ -94,10 +94,14 @@ if (form) {
         method: 'POST',
         signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: subject, _template: 'table', ...Object.fromEntries(rows) }),
+        body: JSON.stringify({
+          ...Object.fromEntries(rows),
+          access_key: form.dataset.key,
+          subject,
+          from_name: 'PRISMA premiere website',
+        }),
       });
       const result = await answer.json();
-      // FormSubmit answers 200 with success "false" until the inbox owner confirms the form
       if (!answer.ok || String(result.success) !== 'true') throw new Error(result.message || answer.status);
       form.hidden = true;
       const thanks = document.getElementById('thanks');

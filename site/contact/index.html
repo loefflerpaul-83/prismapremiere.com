@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?v=8">
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +44,8 @@
     </ul>
   </section>
   <section class="contact-form" aria-label="Inquiry form">
-    <!-- data-endpoint is the form service address. While it is empty, the form opens the visitor's email app instead. -->
-    <form id="inquiry" data-endpoint="" data-to="Padmasri.Loeffler@prismapremiere.com" action="mailto:Padmasri.Loeffler@prismapremiere.com" method="post" enctype="text/plain">
+    <!-- data-endpoint is the Web3Forms address. data-key is its public form key, which only routes notes to the inbox. If data-endpoint is empty, the form opens the visitor's email app instead. -->
+    <form id="inquiry" data-endpoint="https://api.web3forms.com/submit" data-key="bfea90e4-b6fa-42df-888f-01093b104a87" data-to="Padmasri.Loeffler@prismapremiere.com" action="mailto:Padmasri.Loeffler@prismapremiere.com" method="post" enctype="text/plain">
       <div class="field">
         <label for="name">Your name</label>
         <input id="name" name="name" type="text" required autocomplete="name">

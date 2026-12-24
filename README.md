@@ -35,6 +35,7 @@ Keep originals outside the repo: GitHub blocks files over 100 MB.
 
 ## Contact form
 
-The form in `site/contact/index.html` sends to the form service address in its `data-endpoint`.
-While that is empty, the form opens the visitor's email app with the note filled in.
-FormSubmit was tried on December 24, 2026 and dropped because its server did not answer.
+The form in `site/contact/index.html` sends through Web3Forms, which emails each inquiry to the inbox
+its key was created for. The key in `data-key` is public by design. To change the inbox, create a new
+key at web3forms.com and replace it. If `data-endpoint` is empty, or the service does not answer,
+the visitor gets an email with the note filled in instead.
