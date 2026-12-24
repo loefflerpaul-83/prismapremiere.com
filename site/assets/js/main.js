@@ -16,6 +16,40 @@ if (button && menu) {
   });
 }
 
+// Content below the first screen comes into focus as it scrolls into view
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const groups = '.cards, .pair, .grid-2, .grid-3, .grid-4, .reel-row';
+  const waiting = new Map(); // the element to watch, and what it reveals
+  document.querySelectorAll('main > section:not(:first-child) > *').forEach((block) => {
+    if (block.getBoundingClientRect().top < innerHeight * .88) return;
+    // A sideways row appears together, because the end of it can be off screen
+    if (block.matches('.reel-row')) waiting.set(block, [...block.children]);
+    else if (block.matches(groups)) [...block.children].forEach((item) => waiting.set(item, [item]));
+    else waiting.set(block, [block]);
+  });
+  const show = (item, wait) => {
+    item.style.setProperty('--wait', `${wait}s`);
+    item.classList.add('shown');
+    setTimeout(() => { item.classList.remove('reveal', 'shown'); item.style.removeProperty('--wait'); }, 1500 + wait * 1000);
+  };
+  // The large top margin also shows anything a link has jumped past
+  const observer = new IntersectionObserver((entries) => {
+    let turn = 0;
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      observer.unobserve(entry.target);
+      waiting.get(entry.target).forEach((item) => show(item, entry.boundingClientRect.bottom < 0 ? 0 : Math.min(turn++, 5) * .1));
+    });
+  }, { rootMargin: '99999px 0px -12% 0px' });
+  waiting.forEach((items, target) => {
+    items.forEach((item) => item.classList.add('reveal'));
+    observer.observe(target);
+  });
+  document.addEventListener('focusin', (e) => {
+    const item = e.target.closest('.reveal:not(.shown)');
+    if (item) show(item, 0);
+  });
+}
+
 // Play buttons on the films
 document.querySelectorAll('button.play').forEach((play) => {
   const video = play.previousElementSibling;

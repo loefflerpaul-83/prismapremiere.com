@@ -56,13 +56,20 @@ a:hover { opacity: .82; }
 .section-head p, .section-head > div { max-width: 27em; }
 
 /* Home: opening */
-.opening { display: flex; flex-direction: column; align-items: center; padding: clamp(24px, 3vw, 48px) var(--gutter) 48px; background: radial-gradient(ellipse 46% 56% at 50% 42%, #37655A, var(--forest)); color: var(--mist); text-align: center; }
-.opening h1 { line-height: 0; }
+/* Fills the first screen below the header, so the next section starts after a scroll. */
+.opening { display: flex; flex-direction: column; align-items: center; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); padding: clamp(24px, 3vw, 48px) var(--gutter) 20px; background: radial-gradient(ellipse 46% 56% at 50% 42%, #37655A, var(--forest)); color: var(--mist); text-align: center; }
+.opening h1 { margin-top: auto; line-height: 0; }
 .opening img { width: min(76vw, clamp(300px, 40vw, 620px), 68vh); }
 .opening p { margin-top: 12px; font: italic 400 clamp(1.3rem, 1.2rem + .4vw, 1.6rem)/1.3 var(--display); }
 .opening .offer { margin-top: 14px; font: inherit; }
+.cue { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-top: auto; }
 
-/* Phone frames */
+/* Scroll reveal. main.js adds .reveal to content below the first screen, then .shown as it scrolls into view. */
+.reveal { opacity: 0; filter: blur(14px); transform: translateY(32px); }
+.reveal.shown { opacity: 1; filter: blur(0); transform: none; transition: opacity 1.4s ease-out, filter 1.4s ease-out, transform 1.4s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--wait, 0s); }
+@media print { .reveal { opacity: 1; filter: none; transform: none; } }
+
+/* Reels */
 .credit { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
 .play { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0 0 0 5px; border: 0; border-radius: 50%; background: rgba(12, 20, 18, .55); color: #fff; cursor: pointer; }
 .play:hover { opacity: 1; background: rgba(12, 20, 18, .8); }
@@ -206,6 +213,11 @@ fieldset input { width: 22px; height: 22px; margin: 0; accent-color: var(--fores
 @media (max-width: 560px) {
   #inquiry { grid-template-columns: minmax(0, 1fr); }
   .footer-details ul { flex-direction: column; align-items: center; }
+}
+/* Phones held sideways */
+@media (max-height: 480px) {
+  .opening { padding-top: 16px; padding-bottom: 0; }
+  .opening img { width: 44vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
