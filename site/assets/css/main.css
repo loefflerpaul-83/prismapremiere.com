@@ -6,3 +6,4 @@ a { color: inherit; }
 .holding { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; text-align: center; padding: 24px; }
 .holding h1 { margin: 0 0 8px; font-size: clamp(2rem, 7vw, 4.5rem); font-weight: 500; line-height: 1.1; }
 .holding p { margin: 0; color: var(--muted); }
+.holding .slogan { margin-bottom: 32px; color: var(--text); font-size: clamp(1.05rem, 2.6vw, 1.4rem); text-wrap: balance; }
