@@ -16,8 +16,12 @@ There is no build step. The files in `site/` are the website.
 
 ## Publishing
 
-Hosting is not connected yet, so a push to `main` does not change prismapremiere.com.
-Update this section when it is.
+The site is hosted on GitHub Pages. A push to `main` that changes `site/` publishes it
+through `.github/workflows/publish.yml`. The domain is registered at GoDaddy.
+To undo a change, revert its commit and push.
+
+This repo is meant to be public. Keep drafts, unreleased media and private details out of it:
+deleted files stay readable in the history.
 
 ## Adding media
 

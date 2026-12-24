@@ -2,7 +2,7 @@
 
 - Static HTML and CSS in `site/`. No framework or build step unless Paul asks for one.
 - Work on a branch and open a pull request for new pages or redesigns. Small edits Paul has
-  spelled out can go straight to `main`. Once hosting is connected, `main` is the public site.
+  spelled out can go straight to `main`. `main` is the public site (GitHub Pages).
 - Run every photo and video through `scripts/add-media.sh`. Never commit camera originals.
 - Give images `alt`, `width` and `height`. Give videos a `poster` and `preload="none"`,
   or `autoplay muted loop playsinline` for silent background clips.
@@ -10,3 +10,4 @@
 - Do not invent facts, quotes, dates or prices. Ask Paul for missing copy.
 - Copy style: direct, no em dashes, no marketing filler.
 - Never commit passwords, API keys or tokens.
+- The repo is meant to be public. Do not commit drafts, unreleased media or private details.
