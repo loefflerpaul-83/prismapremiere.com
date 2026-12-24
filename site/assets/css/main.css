@@ -106,7 +106,10 @@ a:hover { opacity: .82; }
 .brand-wall .brand-gmc { filter: grayscale(1) brightness(1.7); }
 .brand-wall .brand-bentley, .brand-wall .brand-aston { width: min(80%, 270px); }
 .brand-wall .brand-lambo, .brand-wall .brand-porsche, .brand-wall .brand-rr { width: auto; height: clamp(84px, 10vw, 150px); }
-.vendor-wall { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+/* 15 vendors: rows of 3 or 5 leave no empty boxes. */
+.vendor-wall { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .vendor-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .vendor-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .vendor { display: flex; flex-direction: column; height: 100%; padding: 24px 20px 22px; text-align: center; text-decoration: none; }
 .vendor-mark { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 130px; opacity: .85; }
 .vendor-mark img { width: auto; max-width: 78%; }
