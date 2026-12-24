@@ -117,6 +117,8 @@ a:hover { opacity: .82; }
 .wedding-opening { background: var(--forest); color: var(--ivory); }
 .wedding-opening > img { width: 100%; height: clamp(420px, 56vw, 860px); object-fit: cover; object-position: 32% 58%; }
 .wedding-opening .section-head { padding: clamp(36px, 4vw, 64px) var(--gutter) 28px; }
+.soundtrack { flex-basis: 100%; grid-column: 1 / -1; max-width: none; margin: 0; }
+.soundtrack a { display: inline-flex; align-items: center; min-height: 44px; }
 .jump { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 0 var(--gutter) clamp(28px, 3vw, 44px); }
 .jump a { display: flex; align-items: center; min-height: 44px; }
 .pair, .grid-2, .grid-3, .grid-4 { display: grid; gap: 20px; }
