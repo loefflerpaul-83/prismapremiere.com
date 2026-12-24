@@ -10,7 +10,7 @@ Source code and content for https://prismapremiere.com.
 | `site/assets/images/` | Web-ready images |
 | `site/assets/videos/` | Web-ready videos |
 | `site/assets/css/main.css` | Shared styles |
-| `site/assets/fonts/` | Jost, self-hosted (license in `OFL.txt`) |
+| `site/assets/fonts/` | Bodoni Moda and Figtree, self-hosted (licenses in the `OFL-` files) |
 | `scripts/add-media.sh` | Converts a photo or video and files it in the right folder |
 
 There is no build step. The files in `site/` are the website.
@@ -33,6 +33,9 @@ side at most, with a poster image. Location and camera metadata is removed.
 GIF and SVG files are copied as they are.
 Keep originals outside the repo: GitHub blocks files over 100 MB.
 
-## Before launch
+## Contact form
 
-Remove the `noindex` line from `site/index.html` so search engines can list the site.
+The form in `site/contact/index.html` posts to FormSubmit, which emails each inquiry to the address
+at the end of its `data-endpoint`. FormSubmit sends that inbox one confirmation email first, and
+inquiries arrive after it is confirmed. If `data-endpoint` is empty, the form opens the visitor's
+email app with the note filled in.
