@@ -10,6 +10,7 @@ Source code and content for https://prismapremiere.com.
 | `site/assets/images/` | Web-ready images |
 | `site/assets/videos/` | Web-ready videos |
 | `site/assets/css/main.css` | Shared styles |
+| `site/assets/fonts/` | Jost, self-hosted (license in `OFL.txt`) |
 | `scripts/add-media.sh` | Converts a photo or video and files it in the right folder |
 
 There is no build step. The files in `site/` are the website.
