@@ -35,7 +35,6 @@ Keep originals outside the repo: GitHub blocks files over 100 MB.
 
 ## Contact form
 
-The form in `site/contact/index.html` posts to FormSubmit, which emails each inquiry to the address
-at the end of its `data-endpoint`. FormSubmit sends that inbox one confirmation email first, and
-inquiries arrive after it is confirmed. If `data-endpoint` is empty, the form opens the visitor's
-email app with the note filled in.
+The form in `site/contact/index.html` sends to the form service address in its `data-endpoint`.
+While that is empty, the form opens the visitor's email app with the note filled in.
+FormSubmit was tried on December 24, 2026 and dropped because its server did not answer.
