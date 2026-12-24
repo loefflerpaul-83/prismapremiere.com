@@ -11,3 +11,6 @@
 - Copy style: direct, no em dashes, no marketing filler.
 - Never commit passwords, API keys or tokens.
 - The repo is meant to be public. Do not commit drafts, unreleased media or private details.
+- Brand: name is written PRISMA premiere (PRISMA Premiere LLC for the company). Colors are the variables in
+  `main.css`; brass is never used for small text on ivory. Font is Jost. Motto: The Art of Seeing Differently.
+- When `main.css` changes, raise the `?v=` number on its link in every page.
