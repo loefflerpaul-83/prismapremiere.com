@@ -63,27 +63,18 @@ a:hover { opacity: .82; }
 .opening .offer { margin-top: 14px; font: inherit; }
 
 /* Phone frames */
-.phones { display: flex; justify-content: space-between; gap: 36px; padding: 0 5px 12px; overflow-x: auto; scroll-snap-type: x proximity; }
-.phone { flex: 1 0 240px; max-width: 300px; scroll-snap-align: center; }
-.five { gap: 20px; }
-.five .phone { flex-basis: 190px; min-width: 0; }
-.phone-frame { position: relative; padding: 6px 8px 0; border: 4px solid #AEB4B0; border-radius: 42px; background: #0B1412; color: var(--ivory); }
-.phone-frame::before, .phone-frame::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #AEB4B0; }
-.phone-frame::before { left: -4px; top: 17%; height: 24px; margin-left: -3px; box-shadow: 0 48px #AEB4B0, 0 72px #AEB4B0, 0 112px #AEB4B0, 0 136px #AEB4B0; }
-.phone-frame::after { right: -7px; top: 27%; height: 72px; }
-.phone-bar { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 2px 22px 0; font-size: .875rem; font-weight: 500; line-height: 1; }
-.phone-bar span { display: flex; align-items: center; gap: 5px; }
-.phone-screen { position: relative; aspect-ratio: 9 / 16; overflow: hidden; }
-.phone-screen img, .phone-screen video { width: 100%; height: 100%; object-fit: cover; }
-.phone-reply { display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 14px 8px 10px; }
-.phone-reply span { flex: 1; padding: 5px 14px; border: 1px solid rgba(245, 241, 233, .6); border-radius: 99px; font-size: .875rem; line-height: 1.4; white-space: nowrap; overflow: hidden; }
-.phone figcaption { padding: 24px 4px 0; }
-.phone figcaption p { margin-top: 8px; color: var(--mist); line-height: 1.4; }
 .credit { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
-.baraat .phone figcaption { padding-top: 8px; text-align: center; }
-.baraat .phone figcaption p { max-width: none; margin: 0; font-size: 1rem; }
 .play { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0 0 0 5px; border: 0; border-radius: 50%; background: rgba(12, 20, 18, .55); color: #fff; cursor: pointer; }
 .play:hover { opacity: 1; background: rgba(12, 20, 18, .8); }
+.reel-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 20px; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; }
+.reel-row .reel { scroll-snap-align: start; scroll-margin-left: 4px; }
+.reel-screen { position: relative; }
+.reel img, .reel video { width: 100%; aspect-ratio: 9 / 16; border-radius: var(--radius); object-fit: cover; background: #0B1412; }
+.reel .play { left: 16px; top: auto; bottom: 16px; width: 56px; height: 56px; margin: 0; }
+.reel strong { display: block; margin-top: 14px; font-size: var(--text-h3); font-weight: 500; line-height: 1.3; }
+.reel strong + span { display: block; margin-top: 2px; font-size: 1rem; line-height: 1.35; }
+.baraat .reel { flex: 0 1 340px; width: 100%; max-width: 340px; }
+.baraat .reel p { max-width: none; margin: 6px 0 0; font-size: 1rem; text-align: center; }
 
 /* Home: events */
 .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -149,7 +140,6 @@ a:hover { opacity: .82; }
 .baraat > div { flex: 1 1 340px; min-width: 0; max-width: 620px; }
 .baraat p { max-width: 25em; margin-top: 24px; font-size: var(--text-lead); line-height: 1.5; }
 .baraat .views { margin-top: 32px; font: 400 var(--text-title)/1.15 var(--display); }
-.baraat .phone { flex: 0 1 340px; width: 100%; max-width: 340px; }
 .closing { text-align: center; }
 .closing h2 { font-size: var(--text-title); line-height: 1.1; text-transform: none; }
 .closing .button { margin-top: 28px; }
@@ -192,13 +182,6 @@ fieldset input { width: 22px; height: 22px; margin: 0; accent-color: var(--fores
 .footer-details p { margin-top: 4px; }
 .site-footer nav { justify-self: end; }
 
-@media (max-width: 1340px) {
-  .five { gap: 36px; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
-  .five .phone { flex-basis: 240px; }
-}
-@media (max-width: 1180px) {
-  .phones { justify-content: flex-start; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
-}
 @media (max-width: 1020px) {
   .site-footer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .site-footer nav { justify-self: center; }
@@ -218,8 +201,7 @@ fieldset input { width: 22px; height: 22px; margin: 0; accent-color: var(--fores
   .feature + div, .pair + div, .grid-2 + div, .grid-3 + div, .grid-4 + div { margin-top: 12px; }
   .pair img { height: auto; }
   .brand-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .phone, .five .phone { flex-basis: 260px; }
-  .baraat .phone { flex: 0 1 300px; margin: 0 auto; }
+  .baraat .reel { flex-basis: 300px; max-width: 300px; margin: 0 auto; }
 }
 @media (max-width: 560px) {
   #inquiry { grid-template-columns: minmax(0, 1fr); }
