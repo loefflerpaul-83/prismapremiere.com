@@ -54,6 +54,7 @@ a:hover { opacity: .82; }
 .opening h1 { line-height: 0; }
 .opening img { width: min(76vw, clamp(340px, 48vw, 780px)); }
 .opening p { margin-top: 12px; font: italic 400 clamp(1.3rem, 1.8vw, 1.65rem)/1.3 var(--display); }
+.opening .offer { margin-top: 14px; font: inherit; }
 
 /* Phone frames */
 .phones { display: flex; justify-content: space-between; gap: 36px; padding: 0 5px 12px; overflow-x: auto; scroll-snap-type: x proximity; }
