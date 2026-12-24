@@ -77,9 +77,11 @@ if (form) {
     }
     const subject = 'Website inquiry from ' + data.get('name').trim();
 
+    const body = rows.map(([key, value]) => key[0].toUpperCase() + key.slice(1) + ': ' + value).join('\r\n');
+    const mail = 'mailto:' + form.dataset.to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
     if (!form.dataset.endpoint) {
-      const body = rows.map(([key, value]) => key[0].toUpperCase() + key.slice(1) + ': ' + value).join('\r\n');
-      location.href = 'mailto:' + form.dataset.to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      location.href = mail;
       status.textContent = 'Your email app should open with your note filled in. Press send there. If nothing opens, write to ' + form.dataset.to + '.';
       status.hidden = false;
       return;
@@ -90,6 +92,7 @@ if (form) {
     try {
       const answer = await fetch(form.dataset.endpoint, {
         method: 'POST',
+        signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ _subject: subject, _template: 'table', ...Object.fromEntries(rows) }),
       });
@@ -101,7 +104,10 @@ if (form) {
       thanks.hidden = false;
       thanks.querySelector('h2').focus();
     } catch {
-      status.textContent = 'Your note did not go through. Try again, or email ' + form.dataset.to + '.';
+      const link = document.createElement('a');
+      link.href = mail;
+      link.textContent = 'Send it by email instead';
+      status.replaceChildren('We could not confirm that your note was sent. ', link, '. Your note will be filled in.');
       status.hidden = false;
       send.disabled = false;
       send.textContent = 'Send inquiry';
