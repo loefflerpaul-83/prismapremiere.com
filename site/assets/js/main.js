@@ -132,7 +132,7 @@ if (form) {
           ...Object.fromEntries(rows),
           access_key: form.dataset.key,
           subject,
-          from_name: 'PRISMA premiere website',
+          from_name: 'PRISMA Premiere LLC website',
         }),
       });
       const result = await answer.json();
