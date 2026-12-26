@@ -13,6 +13,8 @@
 - The repo is meant to be public. Do not commit drafts, unreleased media or private details.
 - Brand: name is written PRISMA Premiere LLC. The logo is the PP symbol from the brand book (files `logo-horizontal-mono`
   and `logo-stacked-reversed`). Paul kept the green look instead of the brand book's navy palette. Colors are the variables in
-  `main.css`; brass is never used for small text on ivory. Fonts are Bodoni Moda (headlines) and Figtree (everything else). Motto: The Art of Seeing Differently.
+  the current `main-*.css`; brass is never used for small text on ivory. Fonts are Bodoni Moda (headlines) and Figtree (everything else). Motto: The Art of Seeing Differently.
   The mission statement in the About section is Paul's wording, em dash included.
-- When `main.css` changes, raise the `?v=` number on its link in every page.
+- Never edit a published stylesheet. Browsers can hold an old page for 10 minutes, and it breaks if its styles change.
+  Copy `main-20.css` to the next number, edit the copy and update the link in every page. Keep the previous file
+  (for now `main.css`) and delete older ones.

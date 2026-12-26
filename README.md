@@ -9,7 +9,7 @@ Source code and content for https://prismapremiere.com.
 | `site/` | Everything the public can see. |
 | `site/assets/images/` | Web-ready images |
 | `site/assets/videos/` | Web-ready videos |
-| `site/assets/css/main.css` | Shared styles |
+| `site/assets/css/main-20.css` | Shared styles. Each change gets a new number (see `CLAUDE.md`) |
 | `site/assets/fonts/` | Bodoni Moda and Figtree, self-hosted (licenses in the `OFL-` files) |
 | `scripts/add-media.sh` | Converts a photo or video and files it in the right folder |
 
