@@ -14,6 +14,7 @@
 - Brand (from the PRISMA Premiere LLC brand book): the name is written PRISMA Premiere LLC. It is a boutique
   strategic consulting firm for luxury and founder-led businesses. Colors are the variables in `main.css`, in
   these proportions: background 60%, text 25%, logo 10%, accent 5%. Never put light words on the accent.
-  The logo is the PP symbol with its wordmark, in the files named `logo-*`. The book names no text font; the site
-  uses Outfit. Motto: The Art of Seeing Differently.
+  The logo is the PP symbol with its wordmark, in the files named `logo-*`. Fonts, from the mission
+  statement artwork: Cormorant Garamond (headlines) and Jost (everything else). The mission statement in the About
+  section is Paul's wording, em dash included. Motto: The Art of Seeing Differently.
 - When `main.css` changes, raise the `?v=` number on its link in every page.
