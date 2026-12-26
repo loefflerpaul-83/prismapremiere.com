@@ -11,6 +11,9 @@
 - Copy style: direct, no em dashes, no marketing filler.
 - Never commit passwords, API keys or tokens.
 - The repo is meant to be public. Do not commit drafts, unreleased media or private details.
-- Brand: name is written PRISMA premiere (PRISMA Premiere LLC for the company). Colors are the variables in
-  `main.css`; brass is never used for small text on ivory. Fonts are Bodoni Moda (headlines) and Figtree (everything else). Motto: The Art of Seeing Differently.
+- Brand (from the PRISMA Premiere LLC brand book): the name is written PRISMA Premiere LLC. It is a boutique
+  strategic consulting firm for luxury and founder-led businesses. Colors are the variables in `main.css`, in
+  these proportions: background 60%, text 25%, logo 10%, accent 5%. Never put light words on the accent.
+  The logo is the PP symbol with its wordmark, in the files named `logo-*`. The book names no text font; the site
+  uses Outfit. Motto: The Art of Seeing Differently.
 - When `main.css` changes, raise the `?v=` number on its link in every page.
